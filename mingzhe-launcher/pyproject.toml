@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mingzhe-launcher"
+version = "0.1.0"
+description = "溟辙专用启动器：Minecraft Java Edition 启动器"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+mclauncher = "mclauncher.cli:main"
+
+[project.optional-dependencies]
+ui = ["pywebview>=6.2.1"]
+
+[tool.setuptools.packages.find]
+include = ["mclauncher*"]
+
+[tool.setuptools.package-data]
+"mclauncher.ui" = ["web/*"]

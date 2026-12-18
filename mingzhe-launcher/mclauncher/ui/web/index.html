@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>溟辙专用启动器</title>
+  <style>__MZ_STYLES__</style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-icon" src="__MZ_ICON__" alt="溟辙专用启动器图标">
+        <div class="brand-copy">
+          <div class="brand-name">溟辙专用启动器</div>
+          <div class="brand-desc">MingZhe Launcher</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-item is-active" data-page="home">启动游戏</button>
+        <button class="nav-item" data-page="versions">版本管理</button>
+        <button class="nav-item" data-page="accounts">账号</button>
+        <button class="nav-item" data-page="logs">日志</button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note sidebar-note-official">
+        <span class="pill pill-blue">正版登录模式</span>
+        <p>启动游戏需要登录拥有 Minecraft: Java Edition 的 Microsoft 账号。</p>
+      </div>
+      <div class="sidebar-footer">
+        <span>启动器版本</span>
+        <span id="app-version">-</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">启动游戏</h1>
+          <p id="page-subtitle" class="subtitle">使用 Microsoft 正版账号登录后启动</p>
+        </div>
+        <div class="topbar-actions">
+          <span id="busy-chip" class="busy-chip hidden"><span class="spinner"></span><span id="busy-label">处理中</span></span>
+          <button id="open-logs-btn" class="btn btn-quiet btn-sm">打开日志目录</button>
+        </div>
+      </header>
+
+      <div id="progress-panel" class="progress-panel hidden">
+        <div class="progress-head"><span id="progress-phase">下载</span><span id="progress-text"></span></div>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+
+      <div class="pages">
+        <section class="page is-active" id="page-home">
+          <div class="home-grid">
+            <section class="card launch-card">
+              <div class="card-head">
+                <div>
+                  <div class="eyebrow">MINECRAFT JAVA EDITION</div>
+                  <h2>开始游戏</h2>
+                </div>
+                <span class="pill pill-blue">正版</span>
+              </div>
+              <p class="lead">登录 Microsoft 正版账号并验证游戏所有权后，才能启动已安装的版本。</p>
+
+              <div class="account-box">
+                <div>
+                  <div class="eyebrow">CURRENT ACCOUNT</div>
+                  <div class="account-name" id="home-account-name">尚未登录正版账号</div>
+                  <div class="account-note" id="home-account-note">请先到“账号”页面登录拥有 Minecraft: Java Edition 的 Microsoft 账号。</div>
+                </div>
+                <button id="home-go-accounts-btn" class="btn btn-secondary btn-sm">前往账号</button>
+              </div>
+
+              <label class="field">
+                <span>游戏版本</span>
+                <select id="launch-version"></select>
+              </label>
+              <div id="launch-version-meta" class="version-meta"></div>
+
+              <button id="official-launch-btn" class="btn btn-primary btn-lg">正版启动</button>
+              <p class="hint">启动前会刷新 Microsoft / Xbox 会话，并通过 Minecraft 档案验证游戏所有权。此版本不提供离线、游客或绕过认证的启动方式。</p>
+            </section>
+
+            <aside class="side-stack">
+              <section class="card">
+                <div class="card-head">
+                  <h3>运行环境</h3>
+                  <button id="refresh-state-btn" class="btn btn-quiet btn-sm">刷新</button>
+                </div>
+                <dl class="facts">
+                  <div><dt>游戏目录</dt><dd id="game-dir-text">-</dd></div>
+                  <div><dt>Java</dt><dd id="java-summary">-</dd></div>
+                  <div><dt>已安装版本</dt><dd id="installed-count">0</dd></div>
+                  <div><dt>正版账号</dt><dd id="account-summary" class="muted">未登录</dd></div>
+                </dl>
+              </section>
+
+              <section class="card">
+                <div class="card-head"><h3>快捷操作</h3></div>
+                <div class="quick-actions">
+                  <button id="quick-versions-btn" class="btn btn-secondary">前往版本管理</button>
+                  <button id="quick-logs-btn" class="btn btn-secondary">查看启动日志</button>
+                </div>
+                <p class="hint">在“版本管理”里可以选择原版或 Fabric / Quilt / Forge / NeoForge，下载时会自动补装对应原版文件。</p>
+              </section>
+            </aside>
+          </div>
+
+          <section class="card">
+            <div class="card-head">
+              <h3>已安装版本</h3>
+              <span class="muted small">点击可设为当前启动版本</span>
+            </div>
+            <div id="installed-list" class="installed-grid"></div>
+          </section>
+        </section>
+
+        <section class="page" id="page-versions">
+          <section class="card versions-card">
+            <div class="card-head">
+              <div>
+                <h2>安装版本</h2>
+                <p class="hint">从官方版本清单中选择，可以同时选择 mod 加载器；原版缺失时会自动补装。</p>
+              </div>
+              <div class="toolbar">
+                <input id="version-search" class="input" placeholder="搜索版本号，例如 1.21.8" autocomplete="off" spellcheck="false">
+                <select id="version-type" class="input select-compact">
+                  <option value="release">正式版</option>
+                  <option value="snapshot">快照</option>
+                </select>
+                <button id="refresh-versions-btn" class="btn btn-secondary btn-sm">刷新清单</button>
+              </div>
+            </div>
+            <div id="versions-status" class="status-line">正在读取版本清单…</div>
+            <div id="versions-list" class="version-list"></div>
+          </section>
+        </section>
+
+        <section class="page" id="page-accounts">
+          <div class="home-grid">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="eyebrow">MICROSOFT ACCOUNT</div>
+                  <h2>正版账号</h2>
+                </div>
+                <span class="pill pill-blue">Microsoft</span>
+              </div>
+              <p class="lead">使用拥有 Minecraft: Java Edition 的 Microsoft 账号登录。登录后会验证游戏档案；未检测到游戏所有权的账号无法启动游戏。</p>
+
+              <div class="account-status-row">
+                <span>Microsoft Client ID</span>
+                <span id="client-id-status" class="muted">未配置</span>
+              </div>
+              <p class="hint" id="login-hint">此版本尚未配置 Microsoft Client ID，暂时不能登录。</p>
+              <button id="login-btn" class="btn btn-primary btn-lg">使用 Microsoft 账号登录</button>
+
+              <div id="login-panel" class="login-panel hidden">
+                <div class="eyebrow">设备代码</div>
+                <div id="login-code" class="device-code">----</div>
+                <div id="login-uri" class="device-uri"></div>
+                <button id="login-cancel-btn" class="btn btn-secondary btn-sm">取消登录</button>
+                <p class="hint">浏览器会自动打开。请在浏览器中输入上面的代码并授权；完成后此处会自动更新。</p>
+              </div>
+
+              <p class="hint">登录链路：Microsoft OAuth → Xbox Live → XSTS → Minecraft Services。刷新令牌只保存在本机，并使用 Windows DPAPI 加密；访问令牌只保存在内存中。</p>
+            </section>
+
+            <aside class="side-stack">
+              <section class="card">
+                <div class="card-head"><h3>已登录账号</h3></div>
+                <div id="accounts-list" class="account-list"></div>
+              </section>
+              <section class="card">
+                <div class="card-head"><h3>合规说明</h3></div>
+                <p class="hint">此版本不包含离线、游客或绕过认证的启动入口。启动游戏前必须完成 Microsoft 登录并验证 Minecraft: Java Edition 所有权；启动器不会分发 Minecraft 资源文件。</p>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-logs">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>游戏日志</h2>
+                <span id="game-log-name" class="muted small"></span>
+              </div>
+              <button id="refresh-logs-btn" class="btn btn-secondary btn-sm">刷新</button>
+            </div>
+            <pre id="game-log" class="log-view"></pre>
+          </section>
+          <section class="card">
+            <div class="card-head"><h2>运行记录</h2></div>
+            <pre id="activity-log" class="log-view log-view-compact"></pre>
+          </section>
+        </section>
+      </div>
+
+      <footer class="statusbar">
+        <span id="status-text">就绪</span>
+        <span class="statusbar-right">F 盘独立数据 · 正版登录模式</span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <div id="install-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">安装版本</span>
+          <h3 id="install-modal-title">-</h3>
+        </div>
+        <button id="install-modal-close" class="btn btn-quiet btn-sm">取消</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>加载器</span>
+          <select id="install-loader">
+            <option value="vanilla">原版（不装载加载器）</option>
+            <option value="fabric">Fabric</option>
+            <option value="quilt">Quilt</option>
+            <option value="forge">Forge</option>
+            <option value="neoforge">NeoForge</option>
+          </select>
+        </label>
+        <label class="field hidden" id="loader-version-field">
+          <span>加载器版本</span>
+          <select id="install-loader-version">
+            <option value="">自动（优先最新稳定版）</option>
+          </select>
+        </label>
+        <p id="install-loader-hint" class="hint">将下载原版游戏文件，并自动检查 Java 运行时。</p>
+        <div class="modal-actions">
+          <button id="install-confirm-btn" class="btn btn-primary" data-idle>开始下载</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>__MZ_SCRIPT__</script>
+</body>
+</html>
