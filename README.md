@@ -1,12 +1,12 @@
-# -
-A personal non-commercial Minecraft Java launcher. Not released publicly and free of charge. Only Chinese UI. It uses official Microsoft PKCE authentication, works only for valid Minecraft owners. No offline mode, no account theft, no paid features. Standard game launcher, follows official rules.
-a more detailed explanation
-This is a custom Minecraft Java Edition launcher built primarily for my own personal use. It is not intended for public release, distribution, or commercial profit. The interface is only available in Chinese because I am the only user, and I have no plan to add multi-language support. This launcher relies entirely on Microsoft’s official OAuth 2.0 PKCE authentication flow to verify user identities. It only allows players who own a legitimate Minecraft Java Edition license to log in and launch the game.
- 
-There is no offline login function, no account crack feature, and no built-in way to bypass official authentication. I do not collect user passwords, access tokens, or any private account information. The launcher does not contain any code designed to steal accounts, inject malicious scripts, or modify game files in unauthorized ways. All game launching logic follows the official standards provided by Mojang and Microsoft.
- 
-The launcher implements basic and standard functions for a Minecraft Java launcher. It can download game versions, manage game libraries, configure Java runtime settings, set game memory, and start the game normally. It does not add any paid services, donation gates, or monetization systems. There are no hidden charges, subscription plans, or in-app purchases of any kind.
- 
-I built this project out of personal interest in Minecraft modding and launcher development. My goal is to learn how the authentication and game launching system works, rather than making a tool for other players. The source code is shared here only for the purpose of this official application review, so the reviewers can check that the authentication logic is compliant. I will not actively promote this launcher to other users.
- 
-I understand the rules of Minecraft’s authentication system. I will keep the Client ID confidential and use it only within this launcher. If I stop maintaining this project in the future, I will stop using this application ID accordingly. This tool will never be used to help unlicensed players run Minecraft, and I will keep following Mojang’s developer policies.
+# -A personal, non-public Minecraft: Java Edition launcher for personal use.
+
+
+- Official Microsoft login only (OAuth 2.0 device authorization grant, public client)
+- Xbox Live / XSTS / Minecraft Services login with ownership verification
+- Downloads and verifies official game files
+- Supports Fabric, Quilt, Forge and NeoForge installation
+- No offline, guest, or authentication-bypass mode
+- Refresh tokens are stored locally with Windows DPAPI
+- No telemetry and no Minecraft asset redistribution
+
+Status: development and AppID review in progress.
